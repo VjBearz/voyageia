@@ -1,0 +1,59 @@
+/* Styles globaux — importés dans layout.jsx pour s'appliquer à tout le site */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS globales */
+:root {
+  --opodo-blue: #003580;
+  --opodo-dark: #002244;
+  --opodo-orange: #FF6600;
+}
+
+/* Smooth scroll pour toute la page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Styles de base */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+/* Animation de chargement */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Animation pour le spinner de chargement IA */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Style pour la timeline des jours */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  bottom: -20px;
+  width: 2px;
+  background-color: #003580;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
